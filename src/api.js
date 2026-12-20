@@ -6,7 +6,8 @@ export class ApiError extends Error {
 }
 
 export async function apiRequest(path, options = {}) {
-  const res = await fetch(path, {
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+  const res = await fetch(`${apiBase}${path}`, {
     credentials: 'include',
     headers: {
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
