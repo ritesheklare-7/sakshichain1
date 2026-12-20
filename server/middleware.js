@@ -79,7 +79,7 @@ export function issueSessionCookie(res, user, config) {
   res.cookie(config.cookieName, token, {
     httpOnly: true,
     secure: config.isProd,
-    sameSite: 'strict',
+    sameSite: config.isProd ? 'none' : 'lax',
     path: '/',
     maxAge: 12 * 60 * 60 * 1000,
   });
@@ -91,7 +91,7 @@ export function clearSessionCookie(res, config) {
   res.clearCookie(config.cookieName, {
     httpOnly: true,
     secure: config.isProd,
-    sameSite: 'strict',
+    sameSite: config.isProd ? 'none' : 'lax',
     path: '/',
   });
 }
